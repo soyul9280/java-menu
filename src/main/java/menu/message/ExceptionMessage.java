@@ -1,0 +1,16 @@
+package menu.message;
+
+public enum ExceptionMessage {
+    INVALID_CREW("코치 이름을 잘못 입력하였습니다.");
+
+    private final String message;
+
+    ExceptionMessage(String message) {
+        this.message = message;
+    }
+
+    public String message() {
+        return message;
+    }
+}
+
