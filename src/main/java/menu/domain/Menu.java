@@ -38,7 +38,6 @@ public enum Menu {
                 .filter(menu -> menu.getCategory().equals(category))
                 .findAny()
                 .orElseThrow(() -> new IllegalArgumentException(ExceptionMessage.INVALID_CATEGORY.message()));
-
     }
 
     public String pickOneMenu() {

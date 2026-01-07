@@ -1,5 +1,6 @@
 package menu.domain;
 
+import java.util.Objects;
 import menu.message.ExceptionMessage;
 
 public class Crew {
@@ -24,5 +25,19 @@ public class Crew {
 
     public String getName() {
         return name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Crew crew = (Crew) o;
+        return Objects.equals(name, crew.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
     }
 }
