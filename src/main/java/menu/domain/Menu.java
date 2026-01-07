@@ -2,6 +2,7 @@ package menu.domain;
 
 import java.util.Arrays;
 import java.util.List;
+import menu.message.ExceptionMessage;
 
 public enum Menu {
     JAPANESE(1,List.of("규동", "우동", "미소시루", "스시", "가츠동", "오니기리", "하이라이스", "라멘", "오코노미야끼")),
@@ -22,8 +23,8 @@ public enum Menu {
         return menus;
     }
 
-    public static boolean notInMenu(String menuName) {
+    public static boolean isInMenu(String menuName) {
         return Arrays.stream(values())
-                .anyMatch(menu -> !menu.getMenus().contains(menuName));
+                .anyMatch(menu -> menu.getMenus().contains(menuName));
     }
 }

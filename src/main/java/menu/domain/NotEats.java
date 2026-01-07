@@ -18,7 +18,7 @@ public class NotEats {
     }
 
     private static void validateNotInMenu(String notEatsName) {
-        if (Menu.notInMenu(notEatsName)) {
+        if (!Menu.isInMenu(notEatsName)) {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_MENU.message());
         }
     }

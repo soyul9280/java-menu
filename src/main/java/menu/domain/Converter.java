@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 import menu.message.ExceptionMessage;
 
 public final class Converter {
-    private static final String crewName = "^(^,가-힣),(^,가-힣)$";
+    private static final String crewName = "^([가-힣]+,[가-힣]+)+$";
     public static final Pattern crewNamePattern = Pattern.compile(crewName);
 
     private Converter() {
