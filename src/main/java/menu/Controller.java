@@ -3,12 +3,15 @@ package menu;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 import menu.domain.Converter;
 import menu.domain.Crew;
 import menu.domain.Crews;
 import menu.domain.Menu;
 import menu.domain.NotEats;
+import menu.domain.Recommend;
 import menu.view.InputView;
+import menu.view.OutputView;
 
 public class Controller {
 
@@ -17,8 +20,11 @@ public class Controller {
 
     public void run() {
         InputView.start();
-        List<Crew> crews = initCrews();
-        Crews crewsAndNotEats = initCrewsAndNotEats(crews);
+        List<Crew> crews = validatedValue(() -> initCrews());
+        Crews crewsAndNotEats = validatedValue(() -> initCrewsAndNotEats(crews));
+        Recommend recommend = new Recommend(crewsAndNotEats);
+        Map<String, List<String>> result = recommend.process();
+
     }
 
     private Crews initCrewsAndNotEats(List<Crew> crews) {
@@ -35,6 +41,15 @@ public class Controller {
     private List<Crew> initCrews() {
         String readNames = InputView.readCrewName();
         return Converter.stringToCrewNames(readNames);
+    }
+
+    private <T> T validatedValue(Supplier<T> method) {
+        try {
+            return method.get();
+        } catch (IllegalArgumentException e) {
+            OutputView.printError(e);
+            return validatedValue(method);
+        }
     }
 
 }

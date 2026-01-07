@@ -15,13 +15,15 @@ public class Recommend {
         this.crews = crews;
     }
 
-    public void process(Crews crews) {
+    public Map<String, List<String>> process() {
         processCategory();
         int index =0;
         for (Crew crew : crews.getCrewList()) {
             NotEats notEats = crews.findNotEats(crew);
             processMenu(notEats,index);
+            crewAndResult.put(crew.getName(), resultMenu);
         }
+        return crewAndResult;
     }
 
     private void processMenu(NotEats notEats, int index) {
