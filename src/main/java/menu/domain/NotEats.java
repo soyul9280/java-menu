@@ -17,6 +17,10 @@ public class NotEats {
         return new NotEats(notEatsNames);
     }
 
+    public boolean isInNotEats(String menu) {
+        return notEatMenus.contains(menu);
+    }
+
     private static void validateNotInMenu(String notEatsName) {
         if (!Menu.isInMenu(notEatsName)) {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_MENU.message());

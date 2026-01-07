@@ -1,11 +1,15 @@
 package menu.domain;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Recommend {
     private final Crews crews;
     private List<Category> resultCategory= new ArrayList<>();
+    private List<String> resultMenu = new ArrayList<>();
+    private Map<String, List<String>> crewAndResult = new HashMap<>();
 
     public Recommend(Crews crews) {
         this.crews = crews;
@@ -13,7 +17,29 @@ public class Recommend {
 
     public void process(Crews crews) {
         processCategory();
+        int index =0;
+        for (Crew crew : crews.getCrewList()) {
+            NotEats notEats = crews.findNotEats(crew);
+            processMenu(notEats,index);
+        }
+    }
 
+    private void processMenu(NotEats notEats, int index) {
+        while (true) {
+            Menu pickedCategoryMenu = Menu.pickCategoryMenu(resultCategory.get(index));
+            String pickedOneMenu = pickedCategoryMenu.pickOneMenu();
+            if (resultMenu.contains(pickedOneMenu)) {
+                continue;
+            }
+            if (notEats.isInNotEats(pickedOneMenu)) {
+                continue;
+            }
+            resultMenu.add(pickedOneMenu);
+            index++;
+            if (resultMenu.size() == DayOfWeek.values().length) {
+                break;
+            }
+        }
     }
 
     private void processCategory() {
@@ -30,10 +56,10 @@ public class Recommend {
     }
 
     private boolean hasCategoryMaxCount(List<Category> resultCategory,Category pickCategory) {
-        Long count = resultCategory.stream()
+        long count = resultCategory.stream()
                 .filter(category -> category.equals(pickCategory))
                 .count();
-        if (count.intValue() > 2) {
+        if (count > 2) {
             return true;
         }
         return false;

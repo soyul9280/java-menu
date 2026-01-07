@@ -20,4 +20,12 @@ public class Crews {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_CREW.message());
         }
     }
+
+    public NotEats findNotEats(Crew crew) {
+        return notEats.get(crew);
+    }
+
+    public List<Crew> getCrewList() {
+        return crewList;
+    }
 }
