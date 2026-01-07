@@ -14,12 +14,15 @@ public final class Converter {
     private Converter() {
     }
 
-    public static Crews stringToCrewNames(String value) {
+    public static List<Crew> stringToCrewNames(String value) {
         validateCrewNameString(value);
-        List<Crew> result = Arrays.stream(value.split(","))
+        return Arrays.stream(value.split(","))
                 .map(name -> new Crew(name.trim()))
                 .collect(Collectors.toList());
-        return new Crews(result);
+    }
+
+    public static List<String> stringToList(String notEats) {
+        return Arrays.asList(notEats.split(","));
     }
 
     private static void validateCrewNameString(String value) {

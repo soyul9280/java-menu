@@ -21,4 +21,8 @@ public class Crew {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_CREW.message());
         }
     }
+
+    public String getName() {
+        return name;
+    }
 }
