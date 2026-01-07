@@ -1,17 +1,27 @@
 package menu.domain;
 
-public enum Category {
-    JAPANESE(1,"일식"),
-    KOREAN(2,"한식"),
-    CHINESE(3,"중식"),
-    ASIAN(4,"아시안"),
-    WESTERN(5,"양식");
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.Arrays;
+import menu.message.ExceptionMessage;
 
-    private final int id;
+public enum Category {
+    JAPANESE("일식"),
+    KOREAN("한식"),
+    CHINESE("중식"),
+    ASIAN("아시안"),
+    WESTERN("양식");
+
     private final String koreanName;
 
-    Category(int id,String koreanName) {
-        this.id = id;
+    Category(String koreanName) {
         this.koreanName = koreanName;
+    }
+
+    public static Category shuffleCategory() {
+        int pickId = Randoms.pickNumberInRange(1, 5);
+        return Arrays.stream(values())
+                .filter(category -> category.ordinal() == pickId - 1)
+                .findAny()
+                .orElseThrow(()->new IllegalArgumentException(ExceptionMessage.INVALID_CATEGORY.message()));
     }
 }
