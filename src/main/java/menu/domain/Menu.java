@@ -1,5 +1,6 @@
 package menu.domain;
 
+import java.util.Arrays;
 import java.util.List;
 
 public enum Menu {
@@ -15,5 +16,14 @@ public enum Menu {
     Menu(int categoryId,List<String> menus) {
         this.categoryId = categoryId;
         this.menus = menus;
+    }
+
+    public List<String> getMenus() {
+        return menus;
+    }
+
+    public static boolean notInMenu(String menuName) {
+        return Arrays.stream(values())
+                .anyMatch(menu -> !menu.getMenus().contains(menuName));
     }
 }
