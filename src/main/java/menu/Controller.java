@@ -10,6 +10,7 @@ import menu.domain.Crews;
 import menu.domain.Menu;
 import menu.domain.NotEats;
 import menu.domain.Recommend;
+import menu.domain.RecommendResult;
 import menu.view.InputView;
 import menu.view.OutputView;
 
@@ -23,8 +24,9 @@ public class Controller {
         List<Crew> crews = validatedValue(() -> initCrews());
         Crews crewsAndNotEats = validatedValue(() -> initCrewsAndNotEats(crews));
         Recommend recommend = new Recommend(crewsAndNotEats);
-        Map<String, List<String>> result = recommend.process();
-
+        RecommendResult result = recommend.process();
+        OutputView.printGuide();
+        OutputView.printResult(result);
     }
 
     private Crews initCrewsAndNotEats(List<Crew> crews) {

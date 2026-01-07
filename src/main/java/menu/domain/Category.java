@@ -17,6 +17,10 @@ public enum Category {
         this.koreanName = koreanName;
     }
 
+    public String getKoreanName() {
+        return koreanName;
+    }
+
     public static Category shuffleCategory() {
         int pickId = Randoms.pickNumberInRange(1, 5);
         return Arrays.stream(values())

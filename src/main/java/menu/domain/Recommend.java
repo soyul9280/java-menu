@@ -15,7 +15,8 @@ public class Recommend {
         this.crews = crews;
     }
 
-    public Map<String, List<String>> process() {
+    public RecommendResult process() {
+        RecommendResult recommendResult = new RecommendResult();
         processCategory();
         int index =0;
         for (Crew crew : crews.getCrewList()) {
@@ -23,7 +24,9 @@ public class Recommend {
             processMenu(notEats,index);
             crewAndResult.put(crew.getName(), resultMenu);
         }
-        return crewAndResult;
+        recommendResult.addResultCategory(resultCategory);
+        recommendResult.addCrewAndResult(crewAndResult);
+        return recommendResult;
     }
 
     private void processMenu(NotEats notEats, int index) {
